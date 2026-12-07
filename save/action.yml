@@ -10,9 +10,9 @@ runs:
   using: composite
   steps:
     - env:
-        DIRECTORY: ${{ inputs.directory }}
+        directory: ${{ inputs.directory }}
       run: |
-        tar cvf artifact.tar -- "${DIRECTORY}"
+        tar cvf artifact.tar -- "${directory}"
         mv artifact.tar artifact-$(sha1sum artifact.tar|awk '{ print $1 }').tar
         echo NAME=$(echo artifact-*.tar) >> $GITHUB_OUTPUT
       shell: bash
